@@ -27,8 +27,20 @@ const sandbox = {}
 vm.createContext(sandbox)
 vm.runInContext(`TOOLS = ${toolsMatch[1]}`, sandbox)
 const V18_TOOLS = sandbox.TOOLS
+const COMMUNITY_TOOLS = [
+  {
+    name: 'Hermes Tweet',
+    cat: 'skill',
+    tag: 'Hermes Agent',
+    blurb: 'Native Hermes Agent plugin for X/Twitter research, social listening, and approval-gated account actions.',
+    url: 'https://github.com/Xquik-dev/hermes-tweet',
+    install: 'hermes plugins install Xquik-dev/hermes-tweet --enable',
+    installNotes: 'Set XQUIK_API_KEY before live reads; enable HERMES_TWEET_ENABLE_ACTIONS only for approved write sessions.',
+  },
+]
 
 console.log(`→ Parsed ${V18_TOOLS.length} tools from v18`)
+console.log(`→ Adding ${COMMUNITY_TOOLS.length} community tools`)
 
 // v18 granular categories → our 8 seeded category ids
 const CAT_MAP = {
@@ -76,7 +88,7 @@ const slugify = (s) =>
 
 const seen = new Set()
 
-const rows = V18_TOOLS.map((t, idx) => {
+const rows = [...V18_TOOLS, ...COMMUNITY_TOOLS].map((t, idx) => {
   let slug = slugify(t.name)
   while (seen.has(slug)) slug = `${slug}-${idx}`
   seen.add(slug)
