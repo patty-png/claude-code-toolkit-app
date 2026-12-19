@@ -76,6 +76,16 @@ const slugify = (s) =>
 
 const seen = new Set()
 
+V18_TOOLS.push({
+  name: 'Pitstop for Claude Code',
+  cat: 'hook',
+  tag: 'Plugin',
+  blurb: 'Continue a task after /compact using a local checkpoint. Automatic handoffs are opt-in.',
+  url: 'https://github.com/jackpas23/pitstop',
+  install: 'claude plugin install pitstop --marketplace jackpas23/pitstop',
+  installNotes: 'Requires Python 3.10+ and tmux on macOS or Linux. Start Claude Code inside tmux.',
+})
+
 const rows = V18_TOOLS.map((t, idx) => {
   let slug = slugify(t.name)
   while (seen.has(slug)) slug = `${slug}-${idx}`
